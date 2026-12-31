@@ -9,7 +9,7 @@
         .memories-page {
             min-height: 100vh;
             padding: 40px 20px 95px;
-            max-width: 900px;
+            max-width: 1020px;
             margin: 0 auto;
             text-align: center;
         }
@@ -23,10 +23,18 @@
             margin-bottom: 30px;
         }
 
+        .section-heading {
+            text-align: left;
+            color: #b52b70;
+            font-size: 1.25rem;
+            margin: 28px 0 14px;
+            padding-left: 6px;
+        }
+
         .memories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
             margin-bottom: 24px;
         }
 
@@ -45,7 +53,7 @@
 
         .memory-frame {
             width: 100%;
-            height: 260px;
+            height: 230px;
             border-radius: 16px;
             overflow: hidden;
             background: #ffe0ec;
@@ -65,13 +73,14 @@
             color: #a52c69;
             padding: 16px;
             font-size: 0.92rem;
+            line-height: 1.45;
         }
 
         .memory-caption {
             margin-top: 12px;
             color: #8e245d;
             font-weight: 600;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
         }
 
         .nav-actions {
@@ -120,18 +129,21 @@
     <section class="memories-page">
         <div class="hearts">💕 ✨ 💖</div>
         <h1>Our Memories</h1>
-        <p class="subtitle">Little moments with you that I’ll always keep close ❤️</p>
+        <p class="subtitle">Couple moments aur mix frames — sab ek jagah ❤️</p>
 
+        <!-- 2 Couple Photos -->
+        <h2 class="section-heading">Couple Moments 💑</h2>
         <div class="memories-grid">
             <div class="memory-card">
                 <div class="memory-frame">
                     <img
                         src="./images/couple1.jpg"
                         alt="Couple Memory 1"
+                        onload="this.nextElementSibling.style.display='none';"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                     >
-                    <div class="memory-placeholder" style="display:none;">
-                        📸 <code>images/couple1.jpg</code> check karein
+                    <div class="memory-placeholder">
+                        📸 <code>images/couple1.jpg</code> load nahi hui
                     </div>
                 </div>
                 <p class="memory-caption">Our Favourite Moment 1 💕</p>
@@ -142,13 +154,114 @@
                     <img
                         src="./images/couple2.jpg"
                         alt="Couple Memory 2"
+                        onload="this.nextElementSibling.style.display='none';"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                     >
-                    <div class="memory-placeholder" style="display:none;">
-                        📸 <code>images/couple2.jpg</code> check karein
+                    <div class="memory-placeholder">
+                        📸 <code>images/couple2.jpg</code> load nahi hui
                     </div>
                 </div>
                 <p class="memory-caption">Together Always ✨</p>
+            </div>
+        </div>
+
+        <!-- 6 Mix Frames (Ready for future uploads) -->
+        <h2 class="section-heading">Mix Memories 🌸</h2>
+        <div class="memories-grid">
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix1.jpg"
+                        alt="Mix Memory 1"
+                        style="display:none;"
+                        onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder">
+                        📸<br>Mix Frame 1<br><small><code>images/mix1.jpg</code></small>
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 1 💗</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix2.jpg"
+                        alt="Mix Memory 2"
+                        style="display:none;"
+                        onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder">
+                        📸<br>Mix Frame 2<br><small><code>images/mix2.jpg</code></small>
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 2 ✨</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix3.jpg"
+                        alt="Mix Memory 3"
+                        style="display:none;"
+                        onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder">
+                        📸<br>Mix Frame 3<br><small><code>images/mix3.jpg</code></small>
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 3 🌸</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix4.jpg"
+                        alt="Mix Memory 4"
+                        style="display:none;"
+                        onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder">
+                        📸<br>Mix Frame 4<br><small><code>images/mix4.jpg</code></small>
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 4 💖</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix5.jpg"
+                        alt="Mix Memory 5"
+                        style="display:none;"
+                        onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder">
+                        📸<br>Mix Frame 5<br><small><code>images/mix5.jpg</code></small>
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 5 🎉</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix6.jpg"
+                        alt="Mix Memory 6"
+                        style="display:none;"
+                        onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder">
+                        📸<br>Mix Frame 6<br><small><code>images/mix6.jpg</code></small>
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 6 ❤️</p>
             </div>
         </div>
 
