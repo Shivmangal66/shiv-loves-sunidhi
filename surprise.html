@@ -43,12 +43,49 @@
             display: block;
         }
 
+        .photo-placeholder {
+            color: #a52c69;
+            padding: 15px;
+            font-size: 0.95rem;
+        }
+
         .love-message {
             color: #8e245d;
             max-width: 500px;
             line-height: 1.8;
             margin: 15px;
             font-size: 1.05rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .next-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: #d63384;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .next-btn.secondary {
+            background: #ffffff;
+            color: #b52b70;
+            border: 1.5px solid #f3a6c8;
         }
 
         .music-control {
@@ -79,8 +116,15 @@
         <h2>My Beautiful Sunidhi ❤️</h2>
 
         <div class="photo-frame">
-            <!-- Apni photo ka exact path yahan rakhein -->
-            <img src="./images/sunidhi.jpg" alt="Sunidhi ❤️">
+            <img
+                src="./images/sunidhi.jpg"
+                alt="Sunidhi ❤️"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+            <div class="photo-placeholder" style="display:none;">
+                <span style="font-size:40px">📸</span>
+                <p>Photo load nahi hui — repo mein <code>images/sunidhi.jpg</code> check karein.</p>
+            </div>
         </div>
 
         <p class="love-message">
@@ -93,6 +137,11 @@
         <h2>Forever My Favourite Person 💗</h2>
 
         <p class="from">With lots of love, Shiv ❤️</p>
+
+        <div class="nav-actions">
+            <a href="index.html" class="next-btn secondary">← Back</a>
+            <a href="memories.html" class="next-btn">Our Memories →</a>
+        </div>
 
     </section>
 
