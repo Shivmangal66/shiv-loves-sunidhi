@@ -1,113 +1,127 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Special Person ❤️</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.surprise {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Special Person ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .surprise {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
 
-.photo-frame {
-    width: 230px;
-    height: 280px;
-    border: 7px solid white;
-    border-radius: 25px;
-    overflow: hidden;
-    box-shadow: 0 10px 35px #d6338460;
-    background: #ffe0ec;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 25px;
-}
+        .photo-frame {
+            width: 240px;
+            height: 290px;
+            border: 7px solid #ffffff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(214, 51, 132, 0.35);
+            background: #ffe0ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto;
+            transition: transform 0.3s ease;
+        }
 
-.photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+        .photo-frame:hover {
+            transform: scale(1.03);
+        }
 
-.photo-placeholder {
-    color: #a52c69;
-    padding: 15px;
-}
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
 
-.love-message {
-    color: #8e245d;
-    max-width: 500px;
-    line-height: 1.8;
-    margin: 15px;
-}
-</style>
+        .love-message {
+            color: #8e245d;
+            max-width: 500px;
+            line-height: 1.8;
+            margin: 15px;
+            font-size: 1.05rem;
+        }
+
+        .music-control {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 9999;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 14px;
+            background: #ff4d6d;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
 </head>
 
 <body>
 
-<section class="surprise">
+    <section class="surprise">
 
-    <div class="hearts">💕 💗 💖</div>
+        <div class="hearts">💕 💗 💖</div>
 
-    <h1>Someone Special!</h1>
+        <h1>Someone Special!</h1>
 
-    <h2>My Beautiful Sunidhi ❤️</h2>
+        <h2>My Beautiful Sunidhi ❤️</h2>
 
-    <div class="photo-frame">
-        <div class="photo-placeholder">
-            <span style="font-size:40px">📸</span>
-            <p>Your beautiful photo will be here!</p>
+        <div class="photo-frame">
+            <!-- Apni photo ka exact path yahan rakhein -->
+            <img src="./images/sunidhi.jpg" alt="Sunidhi ❤️">
         </div>
-    </div>
 
-    <p class="love-message">
-        You are one of the most beautiful parts
-        of my life. Your smile makes my world
-        brighter and your presence makes
-        everything special.
-    </p>
+        <p class="love-message">
+            You are one of the most beautiful parts
+            of my life. Your smile makes my world
+            brighter and your presence makes
+            everything special.
+        </p>
 
-    <h2>Forever My Favourite Person 💗</h2>
+        <h2>Forever My Favourite Person 💗</h2>
 
-    <p class="from">With lots of love, Shiv ❤️</p>
+        <p class="from">With lots of love, Shiv ❤️</p>
 
-</section>
+    </section>
 
-<audio id="backgroundMusic" loop>
-    <source src="music/love-song.mp3" type="audio/mpeg">
-</audio>
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./music/love-song.mp3" type="audio/mpeg">
+    </audio>
 
-<button id="musicButton" class="music-control">
-    🎵 Play Our Love Song
-</button>
+    <button id="musicButton" class="music-control" type="button">
+        🎵 Play Our Love Song
+    </button>
 
-<script>
-const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
+    <script>
+        const music = document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicButton");
 
-musicButton.addEventListener("click", async function() {
-    if (music.paused) {
-        try {
-            await music.play();
-            musicButton.innerHTML = "🎵 Music Playing ❤️";
-        } catch (error) {
-            musicButton.innerHTML = "Tap to Play 🎵";
-        }
-    } else {
-        music.pause();
-        musicButton.innerHTML = "🎵 Play Our Love Song";
-    }
-});
-</script>
-</body>
+        musicButton.addEventListener("click", async () => {
+            if (music.paused) {
+                try {
+                    await music.play();
+                    musicButton.textContent = "🎵 Music Playing ❤️";
+                } catch (error) {
+                    musicButton.textContent = "Tap to Play 🎵";
+                }
+            } else {
+                music.pause();
+                musicButton.textContent = "🎵 Play Our Love Song";
+            }
+        });
+    </script>
 
 </body>
 </html>
