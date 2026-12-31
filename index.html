@@ -113,6 +113,24 @@
             });
         }
     </script>
+<script>
+  const testMusic = document.getElementById("backgroundMusic");
+  const testBtn = document.getElementById("musicButton");
 
+  if (testBtn) {
+    testBtn.style.outline = "3px solid yellow"; // visual check ki yahi button hai
+    testBtn.addEventListener("click", async () => {
+      alert("Click aaya! src=" + (testMusic?.currentSrc || "missing"));
+      if (!testMusic) return;
+      try {
+        testMusic.src = "./music/love-song.mp3";
+        await testMusic.play();
+        testBtn.textContent = "🎵 Playing!";
+      } catch (e) {
+        alert("Error: " + e.name + " - " + e.message);
+      }
+    });
+  }
+</script>
 </body>
 </html>
