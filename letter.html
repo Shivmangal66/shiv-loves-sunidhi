@@ -11,7 +11,7 @@
     <style>
         .letter-page {
             min-height: 100vh;
-            padding: 45px 20px 105px;
+            padding: 45px 20px 110px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -19,46 +19,52 @@
         }
 
         .letter-card {
+            position: relative;
             width: 100%;
-            max-width: 720px;
-            background: linear-gradient(180deg, #fffafd 0%, #fff1f7 100%);
+            max-width: 740px;
+            background:
+                radial-gradient(circle at top right, rgba(255, 182, 213, 0.28), transparent 45%),
+                linear-gradient(180deg, #fffdfd 0%, #fff0f6 100%);
             border: 2px solid #f4bfd6;
-            border-radius: 28px;
-            padding: 38px 32px;
-            box-shadow: 0 18px 45px rgba(214, 51, 132, 0.2);
-            color: #6b1d45;
+            border-radius: 30px;
+            padding: 42px 34px;
+            box-shadow: 0 20px 50px rgba(214, 51, 132, 0.2);
+            color: #65183f;
         }
 
         .letter-top {
             text-align: center;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
+            border-bottom: 1px dashed #f0b8d2;
+            padding-bottom: 18px;
         }
 
         .letter-top h1 {
             margin: 6px 0 4px;
             color: #b52b70;
             font-family: 'Great Vibes', 'Dancing Script', cursive;
-            font-size: 3rem;
+            font-size: 3.15rem;
             font-weight: 400;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
 
         .letter-date {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             color: #9e4770;
+            letter-spacing: 0.4px;
         }
 
         .letter-body {
             font-family: 'Dancing Script', 'Great Vibes', cursive;
-            font-size: 1.78rem;
-            line-height: 1.75;
-            min-height: 360px;
+            font-size: 1.84rem;
+            line-height: 1.82;
+            min-height: 400px;
         }
 
         .letter-line {
-            margin: 0 0 14px;
+            margin: 0 0 15px;
             opacity: 0;
-            transform: translateY(6px);
+            transform: translateY(7px);
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
@@ -81,14 +87,14 @@
         }
 
         .letter-sign {
-            margin-top: 26px;
+            margin-top: 28px;
             text-align: right;
             font-family: 'Great Vibes', 'Dancing Script', cursive;
-            font-size: 2.15rem;
+            font-size: 2.25rem;
             line-height: 1.35;
             color: #b52b70;
             opacity: 0;
-            transition: opacity 0.6s ease;
+            transition: opacity 0.7s ease;
         }
 
         .letter-sign.visible {
@@ -104,7 +110,7 @@
         }
 
         .nav-btn,
-        .replay-btn {
+        .action-btn {
             display: inline-block;
             padding: 12px 22px;
             border-radius: 999px;
@@ -119,7 +125,7 @@
         }
 
         .nav-btn.secondary,
-        .replay-btn {
+        .action-btn {
             background: #ffffff;
             color: #b52b70;
             border: 1.5px solid #f3a6c8;
@@ -142,20 +148,20 @@
 
         @media (max-width: 560px) {
             .letter-card {
-                padding: 26px 18px;
+                padding: 28px 18px;
             }
 
             .letter-top h1 {
-                font-size: 2.35rem;
+                font-size: 2.4rem;
             }
 
             .letter-body {
-                font-size: 1.48rem;
-                line-height: 1.65;
+                font-size: 1.52rem;
+                line-height: 1.7;
             }
 
             .letter-sign {
-                font-size: 1.75rem;
+                font-size: 1.8rem;
             }
         }
     </style>
@@ -166,20 +172,21 @@
         <article class="letter-card">
             <div class="letter-top">
                 <div class="hearts">💌 💕 ✨</div>
-                <h1>Meri Pyaari Sunidhi</h1>
-                <div class="letter-date">New Year 2027 • Dil Se</div>
+                <h1>Meri Jaan Sunidhi</h1>
+                <div class="letter-date">New Year 2027 • Har Dhڑkan Tumhare Naam</div>
             </div>
 
             <div class="letter-body" id="letterBody"></div>
 
             <div class="letter-sign" id="letterSign">
-                Hamesha tumhara,<br>
+                Sirf tumhara, har kal aur aaj,<br>
                 Shiv ❤️
             </div>
         </article>
 
         <div class="nav-actions">
-            <button id="replayLetter" class="replay-btn" type="button">✍️ Phir Se Likho</button>
+            <button id="showAllBtn" class="action-btn" type="button">✨ Poora Padho</button>
+            <button id="replayLetter" class="action-btn" type="button">✍️ Phir Se Likho</button>
             <a href="memories.html" class="nav-btn secondary">← Back to Memories</a>
             <a href="index.html" class="nav-btn">Back to Start 🏠</a>
         </div>
@@ -195,23 +202,32 @@
 
     <script>
         const lines = [
-            "Meri jaan Sunidhi,",
-            "Jab bhi din thoda bhari hota hai, sabse pehle tumhari yaad aati hai.",
-            "Woh chhoti-chhoti baatein, tumhari hasi, aur bina kahe samajh jaana — sab bahut miss karta hoon.",
-            "Hamari purani yaadein aaj bhi dil ko itna sukoon deti hain ki waqt wahin tham jaata hai.",
-            "Kabhi-kabhi lagta hai kaash tum paas hoti, bas haath thaame aur kuch na kahein.",
-            "2027 mein bas yahi dua hai ki har muskaan tumhari ho, aur har safar mein main tumhare saath rahoon.",
-            "Tum sirf meri aadat nahi, meri sabse khoobsurat mohabbat ho."
+            "Meri pyaari Sunidhi,",
+            "Saal badal raha hai, par dil ke kisi kone mein tumhari jagah wahi hai — balki aur gehri ho gayi hai.",
+            "Jab bhi shor kam hota hai, sabse pehle tumhari awaaz, tumhari aankhon ki chamak aur tumhari hasi yaad aati hai.",
+            "Sach kahoon to aksar tumhe bahut miss karta hoon — us waqt bhi jab main muskura raha hota hoon.",
+            "Hamari woh chhoti-chhoti baatein, bina wajah hansna, aur ek-doosre ko samajhne ka sukoon — ye meri sabse badi daulat hai.",
+            "2027 mein bas itni si khwahish hai ki dooriyan kam hon, mulaqatein zyada hon, aur har nayi subah tumhari khushi se shuru ho.",
+            "Tum sirf ek ehsaas nahi ho, tum meri poori kahani ka sabse khoobsurat hissa ho."
         ];
 
         const letterBody = document.getElementById("letterBody");
         const letterSign = document.getElementById("letterSign");
         const replayBtn = document.getElementById("replayLetter");
+        const showAllBtn = document.getElementById("showAllBtn");
 
         let runId = 0;
 
         function sleep(ms) {
             return new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        function renderAllLines() {
+            runId++;
+            letterBody.innerHTML = lines
+                .map((text) => `<p class="letter-line visible">${text}</p>`)
+                .join("");
+            letterSign.classList.add("visible");
         }
 
         async function typeLetter() {
@@ -230,11 +246,11 @@
                 for (let j = 0; j < text.length; j++) {
                     if (currentRun !== runId) return;
                     p.textContent += text[j];
-                    await sleep(42);
+                    await sleep(40);
                 }
 
                 p.classList.remove("typing-cursor");
-                await sleep(480);
+                await sleep(500);
             }
 
             if (currentRun === runId) {
@@ -242,6 +258,7 @@
             }
         }
 
+        showAllBtn.addEventListener("click", renderAllLines);
         replayBtn.addEventListener("click", typeLetter);
         typeLetter();
 
