@@ -1,235 +1,286 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Beautiful Memories ❤️</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .memories-page {
+            min-height: 100vh;
+            padding: 40px 20px 95px;
+            max-width: 1020px;
+            margin: 0 auto;
+            text-align: center;
+        }
 
-<style>
-.memory-page {
-    min-height: 100vh;
-    padding: 35px 15px;
-    text-align: center;
-}
+        .memories-page h1 {
+            margin-bottom: 8px;
+        }
 
-.memory-heading {
-    font-family: 'Dancing Script', cursive;
-    color: #d63384;
-    font-size: 48px;
-    margin: 20px;
-}
+        .subtitle {
+            color: #8e245d;
+            margin-bottom: 30px;
+        }
 
-.memory-subtitle {
-    color: #8e245d;
-    margin-bottom: 25px;
-}
+        .section-heading {
+            text-align: left;
+            color: #b52b70;
+            font-size: 1.25rem;
+            margin: 28px 0 14px;
+            padding-left: 6px;
+        }
 
-.gallery {
-    max-width: 850px;
-    margin: 30px auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
 
-.photo-card {
-    background: white;
-    padding: 8px 8px 18px;
-    border-radius: 12px;
-    box-shadow: 0 5px 18px #d6338430;
-    transform: rotate(var(--tilt, 0deg));
-    transition: 0.3s;
-}
+        .memory-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 12px;
+            box-shadow: 0 10px 28px rgba(214, 51, 132, 0.2);
+            border: 4px solid #ffe0ec;
+            transition: transform 0.25s ease;
+        }
 
-.photo-card:hover {
-    transform: rotate(0deg) scale(1.06);
-    z-index: 2;
-}
+        .memory-card:hover {
+            transform: translateY(-4px);
+        }
 
-.photo-placeholder {
-    height: 145px;
-    background: linear-gradient(135deg,#ffe0ec,#f0d5ff);
-    border-radius: 7px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #a52c69;
-    font-size: 14px;
-    padding: 8px;
-}
+        .memory-frame {
+            width: 100%;
+            height: 230px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffe0ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-.photo-card p {
-    color: #a52c69;
-    font-size: 12px;
-    margin-top: 10px;
-}
+        .memory-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-.featured {
-    max-width: 850px;
-    margin: 35px auto;
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 18px;
-}
+        .memory-placeholder {
+            color: #a52c69;
+            padding: 16px;
+            font-size: 0.92rem;
+        }
 
-.featured .photo-placeholder {
-    height: 210px;
-}
+        .memory-caption {
+            margin-top: 12px;
+            color: #8e245d;
+            font-weight: 600;
+            font-size: 0.96rem;
+        }
 
-.section-title {
-    font-family: 'Dancing Script', cursive;
-    font-size: 32px;
-    color: #bd347b;
-    margin-top: 35px;
-}
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
 
-.memory-text {
-    max-width: 550px;
-    margin: 25px auto;
-    color: #713451;
-    line-height: 1.9;
-    padding: 0 10px;
-}
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: #d63384;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
 
-@media(max-width:550px) {
-    .gallery {
-        grid-template-columns: repeat(2,1fr);
-        gap: 12px;
-    }
+        .nav-btn.secondary {
+            background: #ffffff;
+            color: #b52b70;
+            border: 1.5px solid #f3a6c8;
+        }
 
-    .photo-placeholder {
-        height: 125px;
-    }
-
-    .featured .photo-placeholder {
-        height: 150px;
-    }
-
-    .memory-heading {
-        font-size: 38px;
-    }
-}
-</style>
+        .music-control {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 9999;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 14px;
+            background: #ff4d6d;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
 </head>
-
 <body>
 
-<section class="memory-page">
+    <section class="memories-page">
+        <div class="hearts">💕 ✨ 💖</div>
+        <h1>Our Memories</h1>
+        <p class="subtitle">Couple moments aur mix yaadein — sab ek jagah ❤️</p>
 
-    <div class="hearts">💕 ✨ 💗 ✨ 💕</div>
-
-    <h1 class="memory-heading">Our Beautiful Memories</h1>
-
-    <h2 class="memory-subtitle">Shiv ❤️ Sunidhi</h2>
-
-    <h2 class="section-title">Our Little World 💗</h2>
-
-    <!-- Couple Photos -->
-    <div class="featured">
-
-        <div class="photo-card">
-            <div class="photo-placeholder">
-                Couple Photo 1 📸
+        <!-- 2 Couple Photos -->
+        <h2 class="section-heading">Couple Moments 💑</h2>
+        <div class="memories-grid">
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/couple1.jpg"
+                        alt="Couple Memory 1"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/couple1.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Our Favourite Moment 1 💕</p>
             </div>
-            <p>My Favourite Person ❤️</p>
-        </div>
 
-        <div class="photo-card">
-            <div class="photo-placeholder">
-                Couple Photo 2 📸
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/couple2.jpg"
+                        alt="Couple Memory 2"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/couple2.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Together Always ✨</p>
             </div>
-            <p>Us Together 💕</p>
         </div>
 
-    </div>
+        <!-- 6 Mix Photos -->
+        <h2 class="section-heading">Mix Memories 🌸</h2>
+        <div class="memories-grid">
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix1.jpg"
+                        alt="Mix Memory 1"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/mix1.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 1 💗</p>
+            </div>
 
-    <h2 class="section-title">Little Moments, Big Love 🌸</h2>
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix2.jpg"
+                        alt="Mix Memory 2"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/mix2.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 2 ✨</p>
+            </div>
 
-    <!-- Small Photo Gallery -->
-    <div class="gallery">
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix3.jpg"
+                        alt="Mix Memory 3"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/mix3.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 3 🌸</p>
+            </div>
 
-        <div class="photo-card" style="--tilt:-2deg">
-            <div class="photo-placeholder">Photo 1 📷</div>
-            <p>Beautiful Smile 💗</p>
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix4.jpg"
+                        alt="Mix Memory 4"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/mix4.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 4 💖</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix5.jpg"
+                        alt="Mix Memory 5"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/mix5.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 5 🎉</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-frame">
+                    <img
+                        src="./images/mix6.jpg"
+                        alt="Mix Memory 6"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <div class="memory-placeholder" style="display:none;">
+                        📸 <code>images/mix6.jpg</code> upload karein
+                    </div>
+                </div>
+                <p class="memory-caption">Mix Memory 6 ❤️</p>
+            </div>
         </div>
 
-        <div class="photo-card" style="--tilt:2deg">
-            <div class="photo-placeholder">Photo 2 📷</div>
-            <p>My Happiness ❤️</p>
+        <div class="nav-actions">
+            <a href="surprise.html" class="nav-btn secondary">← Back</a>
+            <a href="index.html" class="nav-btn">Home 🏠</a>
         </div>
+    </section>
 
-        <div class="photo-card" style="--tilt:-2deg">
-            <div class="photo-placeholder">Photo 3 📷</div>
-            <p>Sweet Memories 🌸</p>
-        </div>
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./music/love-song.mp3" type="audio/mpeg">
+    </audio>
 
-        <div class="photo-card" style="--tilt:2deg">
-            <div class="photo-placeholder">Photo 4 📷</div>
-            <p>My Favourite 💕</p>
-        </div>
-
-        <div class="photo-card" style="--tilt:-2deg">
-            <div class="photo-placeholder">Photo 5 📷</div>
-            <p>Always Together 💖</p>
-        </div>
-
-        <div class="photo-card" style="--tilt:2deg">
-            <div class="photo-placeholder">Photo 6 📷</div>
-            <p>Forever Us 🥰</p>
-        </div>
-
-    </div>
-
-    <p class="memory-text">
-        Every picture has a story.
-        Every smile has a memory.
-        And every moment with you is special.
-
-        I don't just want pictures with you,
-        I want a lifetime of memories with you. ❤️
-    </p>
-
-    <h2 class="section-title">
-        My Favourite Story Is Us 💞
-    </h2>
-
-    <button onclick="location.href='letter.html'">
-        Read My Love Letter 💌
+    <button id="musicButton" class="music-control" type="button">
+        🎵 Play Our Love Song
     </button>
 
-    <p class="from">Forever yours, Shiv ❤️</p>
+    <script>
+        const music = document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicButton");
 
-</section>
-
-<audio id="backgroundMusic" loop>
-    <source src="music/love-song.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicButton" class="music-control">
-    🎵 Play Our Love Song
-</button>
-
-<script>
-const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
-
-musicButton.addEventListener("click", async function() {
-    if (music.paused) {
-        try {
-            await music.play();
-            musicButton.innerHTML = "🎵 Music Playing ❤️";
-        } catch (error) {
-            musicButton.innerHTML = "Tap to Play 🎵";
-        }
-    } else {
-        music.pause();
-        musicButton.innerHTML = "🎵 Play Our Love Song";
-    }
-});
-</script>
-</body>
+        musicButton.addEventListener("click", async () => {
+            if (music.paused) {
+                try {
+                    await music.play();
+                    musicButton.textContent = "🎵 Music Playing ❤️";
+                } catch (error) {
+                    musicButton.textContent = "Tap to Play 🎵";
+                }
+            } else {
+                music.pause();
+                musicButton.textContent = "🎵 Play Our Love Song";
+            }
+        });
+    </script>
 
 </body>
 </html>
