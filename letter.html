@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For You ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .letter-page {
+            min-height: 100vh;
+            padding: 45px 20px 105px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-card {
+            width: 100%;
+            max-width: 720px;
+            background: linear-gradient(180deg, #fffafd 0%, #fff1f7 100%);
+            border: 2px solid #f4bfd6;
+            border-radius: 28px;
+            padding: 38px 32px;
+            box-shadow: 0 18px 45px rgba(214, 51, 132, 0.2);
+            color: #6b1d45;
+        }
+
+        .letter-top {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .letter-top h1 {
+            margin: 6px 0 4px;
+            color: #b52b70;
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .letter-date {
+            font-size: 0.95rem;
+            color: #9e4770;
+        }
+
+        .letter-body {
+            font-family: 'Dancing Script', 'Great Vibes', cursive;
+            font-size: 1.78rem;
+            line-height: 1.75;
+            min-height: 360px;
+        }
+
+        .letter-line {
+            margin: 0 0 14px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .letter-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .typing-cursor::after {
+            content: "|";
+            display: inline-block;
+            margin-left: 3px;
+            color: #d63384;
+            animation: blink 0.85s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .letter-sign {
+            margin-top: 26px;
+            text-align: right;
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+            font-size: 2.15rem;
+            line-height: 1.35;
+            color: #b52b70;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .letter-sign.visible {
+            opacity: 1;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .nav-btn,
+        .replay-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: #d63384;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.25);
+        }
+
+        .nav-btn.secondary,
+        .replay-btn {
+            background: #ffffff;
+            color: #b52b70;
+            border: 1.5px solid #f3a6c8;
+        }
+
+        .music-control {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 9999;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 14px;
+            background: #ff4d6d;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 560px) {
+            .letter-card {
+                padding: 26px 18px;
+            }
+
+            .letter-top h1 {
+                font-size: 2.35rem;
+            }
+
+            .letter-body {
+                font-size: 1.48rem;
+                line-height: 1.65;
+            }
+
+            .letter-sign {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="letter-page">
+        <article class="letter-card">
+            <div class="letter-top">
+                <div class="hearts">💌 💕 ✨</div>
+                <h1>Meri Pyaari Sunidhi</h1>
+                <div class="letter-date">New Year 2027 • Dil Se</div>
+            </div>
+
+            <div class="letter-body" id="letterBody"></div>
+
+            <div class="letter-sign" id="letterSign">
+                Hamesha tumhara,<br>
+                Shiv ❤️
+            </div>
+        </article>
+
+        <div class="nav-actions">
+            <button id="replayLetter" class="replay-btn" type="button">✍️ Phir Se Likho</button>
+            <a href="memories.html" class="nav-btn secondary">← Back to Memories</a>
+            <a href="index.html" class="nav-btn">Back to Start 🏠</a>
+        </div>
+    </section>
+
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./music/love-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton" class="music-control" type="button">
+        🎵 Play Our Love Song
+    </button>
+
+    <script>
+        const lines = [
+            "Meri jaan Sunidhi,",
+            "Jab bhi din thoda bhari hota hai, sabse pehle tumhari yaad aati hai.",
+            "Woh chhoti-chhoti baatein, tumhari hasi, aur bina kahe samajh jaana — sab bahut miss karta hoon.",
+            "Hamari purani yaadein aaj bhi dil ko itna sukoon deti hain ki waqt wahin tham jaata hai.",
+            "Kabhi-kabhi lagta hai kaash tum paas hoti, bas haath thaame aur kuch na kahein.",
+            "2027 mein bas yahi dua hai ki har muskaan tumhari ho, aur har safar mein main tumhare saath rahoon.",
+            "Tum sirf meri aadat nahi, meri sabse khoobsurat mohabbat ho."
+        ];
+
+        const letterBody = document.getElementById("letterBody");
+        const letterSign = document.getElementById("letterSign");
+        const replayBtn = document.getElementById("replayLetter");
+
+        let runId = 0;
+
+        function sleep(ms) {
+            return new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        async function typeLetter() {
+            const currentRun = ++runId;
+            letterBody.innerHTML = "";
+            letterSign.classList.remove("visible");
+
+            for (let i = 0; i < lines.length; i++) {
+                if (currentRun !== runId) return;
+
+                const p = document.createElement("p");
+                p.className = "letter-line visible typing-cursor";
+                letterBody.appendChild(p);
+
+                const text = lines[i];
+                for (let j = 0; j < text.length; j++) {
+                    if (currentRun !== runId) return;
+                    p.textContent += text[j];
+                    await sleep(42);
+                }
+
+                p.classList.remove("typing-cursor");
+                await sleep(480);
+            }
+
+            if (currentRun === runId) {
+                letterSign.classList.add("visible");
+            }
+        }
+
+        replayBtn.addEventListener("click", typeLetter);
+        typeLetter();
+
+        // Music toggle
+        const music = document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicButton");
+
+        musicButton.addEventListener("click", async () => {
+            if (music.paused) {
+                try {
+                    await music.play();
+                    musicButton.textContent = "🎵 Music Playing ❤️";
+                } catch (error) {
+                    musicButton.textContent = "Tap to Play 🎵";
+                }
+            } else {
+                music.pause();
+                musicButton.textContent = "🎵 Play Our Love Song";
+            }
+        });
+    </script>
+
+</body>
+</html>
