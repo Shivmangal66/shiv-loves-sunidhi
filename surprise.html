@@ -81,5 +81,33 @@
 
 </section>
 
+<audio id="backgroundMusic" loop>
+    <source src="music/love-song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" class="music-control">
+    🎵 Play Our Love Song
+</button>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async function() {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.innerHTML = "🎵 Music Playing ❤️";
+        } catch (error) {
+            musicButton.innerHTML = "Tap to Play 🎵";
+        }
+    } else {
+        music.pause();
+        musicButton.innerHTML = "🎵 Play Our Love Song";
+    }
+});
+</script>
+</body>
+
 </body>
 </html>
