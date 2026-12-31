@@ -18,6 +18,9 @@
             border-radius: 999px;
             cursor: pointer;
             font-size: 14px;
+            background: #ff4d6d;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
     </style>
 </head>
@@ -50,7 +53,7 @@
 
     </section>
 
-    <audio id="backgroundMusic" loop preload="metadata">
+    <audio id="backgroundMusic" loop preload="auto">
         <source src="./music/love-song.mp3" type="audio/mpeg">
     </audio>
 
@@ -65,29 +68,47 @@
         const musicButton = document.getElementById("musicButton");
         const startBtn = document.getElementById("startBtn");
 
-        async function startMusic() {
+        function updateButtonLabel() {
+            if (music.error) {
+                musicButton.textContent = `Audio Error (${music.error.code})`;
+                return;
+            }
+            musicButton.textContent = music.paused
+                ? "🎵 Play Our Love Song"
+                : "🎵 Music Playing ❤️";
+        }
+
+        async function playMusic() {
             try {
                 await music.play();
-                musicButton.textContent = "🎵 Music Playing ❤️";
+                updateButtonLabel();
             } catch (error) {
                 musicButton.textContent = "Tap to Play 🎵";
+                console.error("Playback blocked or failed:", error);
             }
         }
 
+        music.addEventListener("error", () => {
+            updateButtonLabel();
+            console.error("Audio failed to load:", music.currentSrc, music.error);
+        });
+
+        music.addEventListener("play", updateButtonLabel);
+        music.addEventListener("pause", updateButtonLabel);
+
         musicButton.addEventListener("click", async () => {
             if (music.paused) {
-                await startMusic();
+                await playMusic();
             } else {
                 music.pause();
-                musicButton.textContent = "🎵 Play Our Love Song";
+                updateButtonLabel();
             }
         });
 
-        // "Open Your Surprise" dabane par bhi music start karne ki koshish
         if (startBtn) {
             startBtn.addEventListener("click", async () => {
                 if (music.paused) {
-                    await startMusic();
+                    await playMusic();
                 }
             });
         }
