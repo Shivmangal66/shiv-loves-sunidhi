@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +7,19 @@
     <title>For Sunidhi ❤️ | New Year 2027</title>
 
     <link rel="stylesheet" href="style.css">
+    <style>
+        .music-control {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 9999;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
@@ -28,7 +40,7 @@
             Something made with all my love.
         </p>
 
-        <button id="startBtn">
+        <button id="startBtn" type="button">
             Open Your Surprise 💌
         </button>
 
@@ -38,36 +50,48 @@
 
     </section>
 
+    <audio id="backgroundMusic" loop preload="metadata">
+        <source src="./music/love-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton" class="music-control" type="button">
+        🎵 Play Our Love Song
+    </button>
+
     <!-- JavaScript -->
     <script src="script.js"></script>
+    <script>
+        const music = document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicButton");
+        const startBtn = document.getElementById("startBtn");
 
-<audio id="backgroundMusic" loop>
-    <source src="music/love-song.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicButton" class="music-control">
-    🎵 Play Our Love Song
-</button>
-
-<script>
-const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
-
-musicButton.addEventListener("click", async function() {
-    if (music.paused) {
-        try {
-            await music.play();
-            musicButton.innerHTML = "🎵 Music Playing ❤️";
-        } catch (error) {
-            musicButton.innerHTML = "Tap to Play 🎵";
+        async function startMusic() {
+            try {
+                await music.play();
+                musicButton.textContent = "🎵 Music Playing ❤️";
+            } catch (error) {
+                musicButton.textContent = "Tap to Play 🎵";
+            }
         }
-    } else {
-        music.pause();
-        musicButton.innerHTML = "🎵 Play Our Love Song";
-    }
-});
-</script>
-</body>
+
+        musicButton.addEventListener("click", async () => {
+            if (music.paused) {
+                await startMusic();
+            } else {
+                music.pause();
+                musicButton.textContent = "🎵 Play Our Love Song";
+            }
+        });
+
+        // "Open Your Surprise" dabane par bhi music start karne ki koshish
+        if (startBtn) {
+            startBtn.addEventListener("click", async () => {
+                if (music.paused) {
+                    await startMusic();
+                }
+            });
+        }
+    </script>
 
 </body>
 </html>
